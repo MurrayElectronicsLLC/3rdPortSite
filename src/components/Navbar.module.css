@@ -1,0 +1,263 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.25s ease;
+}
+
+.header.scrolled {
+  background: rgba(8, 11, 18, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--nexus-text);
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(123, 92, 246, 0.35), rgba(0, 212, 255, 0.2));
+  border: 1px solid rgba(123, 92, 246, 0.5);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  padding: 4px;
+  box-shadow: var(--nexus-glow);
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+.logoMark span {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1px;
+  animation: cellFade 2.4s ease-in-out infinite;
+}
+
+.logoMark span:nth-child(1) {
+  animation-delay: 0s;
+}
+.logoMark span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.logoMark span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.logoMark span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.logoMark span:nth-child(5) {
+  animation-delay: 0.6s;
+}
+.logoMark span:nth-child(6) {
+  animation-delay: 0.75s;
+}
+.logoMark span:nth-child(7) {
+  animation-delay: 0.9s;
+}
+.logoMark span:nth-child(8) {
+  animation-delay: 1.05s;
+}
+.logoMark span:nth-child(9) {
+  animation-delay: 1.2s;
+}
+
+@keyframes logoPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(123, 92, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(0, 212, 255, 0.35);
+  }
+}
+
+@keyframes cellFade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks a {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--nexus-muted);
+  transition: all 0.25s ease;
+}
+
+.navLinks a:hover {
+  color: var(--nexus-text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ghost {
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--nexus-border);
+  background: transparent;
+  color: var(--nexus-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.ghost:hover {
+  border-color: rgba(123, 92, 246, 0.45);
+  color: #fff;
+  box-shadow: var(--nexus-glow);
+}
+
+.primary {
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--nexus-gradient);
+  box-shadow: var(--nexus-glow);
+  transition: all 0.25s ease;
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px rgba(123, 92, 246, 0.45);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--nexus-border);
+  border-radius: 10px;
+  background: var(--nexus-surface);
+  backdrop-filter: blur(10px);
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 18px;
+  margin: 0 auto;
+  background: var(--nexus-text);
+  border-radius: 1px;
+  transition: all 0.25s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.97);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlayNav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.overlayNav li {
+  margin: 1.25rem 0;
+}
+
+.overlayNav a {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--nexus-text);
+  transition: all 0.25s ease;
+}
+
+.overlayNav a:hover {
+  color: var(--nexus-violet);
+}
+
+.overlayActions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(280px, 100%);
+}
+
+@media (max-width: 900px) {
+  .navLinks,
+  .actions {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

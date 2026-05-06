@@ -1,0 +1,87 @@
+:root {
+  --nexus-bg: #080b12;
+  --nexus-surface: rgba(255, 255, 255, 0.04);
+  --nexus-border: rgba(255, 255, 255, 0.08);
+  --nexus-violet: #7b5cf6;
+  --nexus-cyan: #00d4ff;
+  --nexus-text: #f0f0f0;
+  --nexus-muted: #8a8fa8;
+  --nexus-gradient: linear-gradient(135deg, #7b5cf6, #00d4ff);
+  --nexus-glow: 0 0 30px rgba(123, 92, 246, 0.3);
+  --nexus-glow-cyan: 0 0 24px rgba(0, 212, 255, 0.25);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --section-pad: clamp(3.5rem, 8vw, 6rem);
+  --container: min(1120px, calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  background: var(--nexus-bg);
+  color: var(--nexus-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.gradientText {
+  background: var(--nexus-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sectionReveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.sectionReveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
